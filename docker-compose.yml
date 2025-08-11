@@ -1,0 +1,21 @@
+services:
+  theisle-legacy:
+    image: mitgobla/theisle-legacy
+    container_name: theisle-legacy
+    restart: unless-stopped
+    ports:
+      - "7777:7777/udp"     # Game port
+      - "27015:27015/udp"   # Query port
+    environment:
+      LOGDAYS: 7
+      ISLE_MAP_NAME: "Thenyaw"
+      ISLE_SERVER_NAME: "My Server"
+      ISLE_MOTD: |-
+        Welcome to my server!
+        Have a nice day.
+      ISLE_RESPAWN_TIME: 45
+      ISLE_LOGOUT_TIME: 60
+      ISLE_SERVER_ADMINS: "12345678901234567,76543210987654321"
+      ISLE_MAX_PLAYERS: 10
+    volumes:
+      - ./server:/mnt/theisle-legacy/server
